@@ -1,24 +1,82 @@
 import React from 'react'
 import Content from '../components/Content'
+import NeonButton from '../components/cyberpunk/NeonButton'
+import SectionContainer from '../components/cyberpunk/SectionContainer'
 
 const Home = () => {
-    const homeImage = require('../assets/photos/home-1.jpg')
+    const handleScrollToContact = () => {
+        const contactSection = document.getElementById('contact-section');
+        if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            window.location.href = '/contact';
+        }
+    };
+
+    const handleScrollToAbout = () => {
+        const aboutSection = document.getElementById('about-section');
+        if (aboutSection) {
+            aboutSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            window.location.href = '/about';
+        }
+    };
+
     return (
         <Content pageName="Home" content={
-            <div className='w-full h-full flex justify-center items-center'>
-                <div className='shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] 
-                bg-white bg-opacity-50 border-opacity-70 rounded-md max-w-xl flex flex-col justify-center px-10 py-10 '>
-                    <img src={homeImage} style={{ height: "250px", opacity: "0.85", objectFit: "cover" }} width={"100%"} height={"100%"} className='rounded-t-md' alt='home' />
-                    <div className='flex flex-col gap-5 border-b border-r border-l border-gray-100 border-opacity-40 rounded-b-md p-[20px_5px_20px_5px]'>
-                        <div className='font-medium text-center text-2xl font-sans'>
-                            Hi, I'm Yusuf. <br /> I'm a Software Developer.
+            <SectionContainer className="min-h-screen flex items-center justify-center">
+                <div className="text-center space-y-8">
+                    <div className="space-y-6">
+                        <div className="space-y-2">
+                            <p className="text-2xl md:text-3xl font-mono text-neon-cyan/80 font-light tracking-wider">
+                                Hi, I'm Yusuf
+                            </p>
+                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-mono font-bold text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan/80 via-neon-pink/80 to-neon-purple/80">
+                                I am a Software Developer
+                            </h1>
                         </div>
-                        <div className='font-mono text-center'>
-                            I'm currently learning ASP.Net Core and React. <br /> I have experience with C#, Javascript, Python, and Typescript.
+                        <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto font-mono leading-relaxed">
+                            I craft modern, scalable applications using Next.js, .NET Core, and Docker. 
+                            Passionate about clean code, architecture, and bringing ideas to life through technology.
+                        </p>
+                    </div>
+                    
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                        <NeonButton 
+                            variant="cyan" 
+                            onClick={handleScrollToAbout}
+                            className="w-full sm:w-auto"
+                        >
+                            About Me
+                        </NeonButton>
+                        <NeonButton 
+                            variant="pink" 
+                            onClick={handleScrollToContact}
+                            className="w-full sm:w-auto"
+                        >
+                            Get In Touch
+                        </NeonButton>
+                    </div>
+
+                    <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                        <div className="bg-background-elevated border border-ui-border p-6 hover:border-ui-borderNeon transition-all duration-300">
+                            <div className="text-neon-cyan/70 text-3xl mb-2">💻</div>
+                            <h3 className="text-neon-cyan/80 font-mono font-bold mb-2">Frontend</h3>
+                            <p className="text-text-muted text-sm">Next.js, TypeScript, Tailwind CSS</p>
+                        </div>
+                        <div className="bg-background-elevated border border-ui-border p-6 hover:border-ui-borderNeon transition-all duration-300">
+                            <div className="text-neon-pink/70 text-3xl mb-2">⚙️</div>
+                            <h3 className="text-neon-pink/80 font-mono font-bold mb-2">Backend</h3>
+                            <p className="text-text-muted text-sm">.NET Core, EF Core, REST APIs</p>
+                        </div>
+                        <div className="bg-background-elevated border border-ui-border p-6 hover:border-ui-borderNeon transition-all duration-300">
+                            <div className="text-neon-purple/70 text-3xl mb-2">🐳</div>
+                            <h3 className="text-neon-purple/80 font-mono font-bold mb-2">DevOps</h3>
+                            <p className="text-text-muted text-sm">Docker, Docker Compose, Ubuntu</p>
                         </div>
                     </div>
                 </div>
-            </div>
+            </SectionContainer>
         } />
     )
 }
