@@ -77,7 +77,7 @@ const Contact: React.FC = () => {
 
                 <div className="mt-8 space-y-3">
                   <a
-                    href="mailto:yusufaliselek@gmail.com"
+                    href="mailto:yusufaliselek41@gmail.com"
                     className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-white/25 hover:bg-white/[0.06]"
                   >
                     <div className="flex items-center gap-3">
@@ -88,7 +88,7 @@ const Contact: React.FC = () => {
                         <div className="text-[10px] font-mono uppercase tracking-wider text-white/40">
                           Email
                         </div>
-                        <div className="text-sm text-white/90">yusufaliselek@gmail.com</div>
+                        <div className="text-sm text-white/90">yusufaliselek41@gmail.com</div>
                       </div>
                     </div>
                     <ArrowUR className="h-4 w-4 text-white/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />

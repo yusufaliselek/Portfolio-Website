@@ -24,7 +24,7 @@ const Footer: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <a
-              href="mailto:yusufaliselek@gmail.com"
+              href="mailto:yusufaliselek41@gmail.com"
               className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
               aria-label="Email"
             >
